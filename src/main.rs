@@ -211,7 +211,7 @@ fn extract_photos(img: &Mat) -> Result<Vec<Mat>> {
     for (bbox, contour) in accepted {
         let photo = match correct_perspective(img, &contour) {
             Ok(Some(warped)) => warped,
-            _ => img.roi(bbox)?.try_clone()?,
+            _ => Mat::roi(img, bbox)?.try_clone()?,
         };
         photos.push(photo);
     }
